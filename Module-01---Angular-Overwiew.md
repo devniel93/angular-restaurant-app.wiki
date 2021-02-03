@@ -3,6 +3,7 @@
 ### Full Stack Web Development
 * Overview of full stack web development. 
     * Understand what is meant by full stack in the context of web development
+        * Currently 
     * Distinguish between front-end, back-end and full stack web development
 
 ### Introduction to Angular 
