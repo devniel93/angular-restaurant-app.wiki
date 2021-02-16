@@ -18,6 +18,8 @@
 
       <img src="https://github.com/devniel93/angular-restaurant-app/blob/master/src/assets/wiki/fullstack-web-development.png" align="center" width="500" height="300">
 
+***
+
 ### Introduction to Angular 
 * Why use an JS Framework?
     * Use JavaScript frameworks for your prior experience with JavaScript and also perhaps experience with web UI based frameworks like Bootstrap and the use of jQuery. But as the complexity of one app grows, the amount of DOM manipulation that needs to be done becomes significantly complicated. The simple approaches like using the jQuery Library may not sufficiently and this is where the availability of well structured frameworks like Angular.
@@ -88,6 +90,19 @@ body {
 }
 ```
 
+* To use Font Awesome Icons
+1. Install via NPM
+`npm install –-save font-awesome`
+
+2. Add a new file named _variables.scss in the src folder and add the following
+`$fa-font-path : '~node_modules/font-awesome/fonts';`
+
+3. Update the styles.scss
+```javascript
+@import 'variables';
+@import '../node_modules/font-awesome/scss/font-awesome';
+```
+
 * Creating a new Home componente <br/>
 1. To create a component  <br/>
 `ng g component home`  <br/>
@@ -132,6 +147,8 @@ body {
     </mat-grid-list>
   </div>
 ```
+
+***
 
 ### Directives
 * Directives give instructions to Angular on how to render the templates to the DOM.
