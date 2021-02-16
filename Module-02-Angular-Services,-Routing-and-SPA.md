@@ -53,13 +53,61 @@ providers: [
 ```javascript
 constructor(private dishService: DishService) { }
 
-  ngOnInit(): void {
-    this.dishes= this.dishService.getDishes();
-  }
+ngOnInit(): void {
+  this.dishes= this.dishService.getDishes();
+}
 ```
 
 ***
 
 ### Angular Routing
+
+* Enables navigation among views
+* Uses a browser URL as	an instruction to navigate to a client-generated view
+* Modify a website's URL without a full	page refresh
+* Angular router leverages HTML5 history manipulation to modify	the browser URL
+   
+* Add a Router Module
+1. Add a new module <br/>
+`ng generate module app-routing` 
+
+2. Create a new file named routes.ts in the app-routing folder and update the content
+
+```javascript
+import { Routes } from '@angular/router';
+
+import { MenuComponent } from '../menu/menu.component';
+import { HomeComponent } from '../home/home.component';
+
+export const routes: Routes = [
+  { path: 'home',  component: HomeComponent },
+  { path: 'menu',     component: MenuComponent },
+  { path: '', redirectTo: '/home', pathMatch: 'full' }
+];
+```
+
+3. To use the Router Module, update app.module.ts 
+```javascript
+import { AppRoutingModule } from './app-routing/app-routing.module';
+...
+@NgModule({
+  . . .  
+    imports: [
+    . . .,
+    AppRoutingModule
+  ],  
+  . . .
+```
+
+4. Update the toolbar in the header component
+```javascript
+<mat-toolbar color="primary">
+  <span><img src="/assets/images/logo.png" height=30 width=41></span>
+  <a mat-button routerLink="/home"><span class="fa fa-home fa-lg"></span> Home</a>
+  <a mat-button routerLink="/menu"><span class="fa fa-list fa-lg"></span> Menu</a>
+</mat-toolbar>
+```
+
+***
 
 ### Single Page Applications (SPA)
