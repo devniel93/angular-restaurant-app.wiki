@@ -48,36 +48,62 @@
 
 * Update AppModule <br/>
 
-``` 
-
+```javascript 
+import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatToolbarModule } from '@angular/material/toolbar'; 
 import { FlexLayoutModule } from '@angular/flex-layout';
-
-. . . 
-
+import { MatListModule } from '@angular/material/list';
 import 'hammerjs';
 
-@NgModule({
-  
-  . . . 
-  
-  imports: [ 
-    
-    . . .,
-    
+@NgModule({  
+  . . .   
+  imports: [     
+    . . .,    
+    BrowserModule,
     BrowserAnimationsModule,
     MatToolbarModule,
-    FlexLayoutModule
-    
-  ], 
-    
-    . . . 
-  
-  
+    FlexLayoutModule,
+    MatListModule
+  ],     
+    . . .    
 }) 
-
 ```
+
+* To add Material Toolbar replace app.component.html <br/>
+```javascript
+<mat-toolbar color="primary"> <span>PROJECT_TITLE</span> </mat-toolbar>
+```
+
+* To add built-in Material Theme, edit styles.scss <br/>
+```javascript
+@import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
+// some basic resets 
+body { 
+  padding: 0; 
+  margin: 0; 
+  font-family: Roboto, sans-serif;   
+}
+.container {
+  margin: 20px;
+  display:flex;
+}
+```
+
+* Creating a new componente <br/>
+    * To create a component  <br/>
+`ng g component home`  <br/>
+    
+    * Adding a Material Toolbar in app.component.html
+```javascript
+<mat-toolbar color="primary"> <span>Ristorante Con Fusion</span> </mat-toolbar>
+```
+
+
+
+
+
+
 
 
 
