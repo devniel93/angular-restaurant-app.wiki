@@ -24,12 +24,61 @@
 * Why use an JS Framework?
     * Use JavaScript frameworks for your prior experience with JavaScript and also perhaps experience with web UI based frameworks like Bootstrap and the use of jQuery. But as the complexity of one app grows, the amount of DOM manipulation that needs to be done becomes significantly complicated. The simple approaches like using the jQuery Library may not sufficiently and this is where the availability of well structured frameworks like Angular.
 
-* Quick overview of JavaScript frameworks and Angular in particular. Some basics of Angular and how to configure an Angular App using the Angular-CLI. 
-    * Understand the architecture of an Angular application
-    * Scaffold out a starter Angular application using angular-cli
+* Use of Angular-CLI
+    * To install angular-cli globally <br/>
+`npm install -g @angular/cli`
 
-### Angular Components
-* How construct Angular component and design it views.
-    * Use Angular-CLI to scaffold an Angular component
-    * Construct the Angular component code and the template html
+    * To create new Angular app <br/>
+`ng new conFusion --style=scss`
+
+    * To compile and run the project in the default browser at http://localhost:4200 <br/>
+`ng serve --open`
+
+* Configure Angular Project to use Angular Material <br/>
+`npm install --save @angular/cdk` <br/>
+`npm install --save @angular/animations` <br/>
+`npm install --save hammerjs` <br/>
+`npm install --save @angular/material` <br/>
+
+* Include into the head of index.html to use Material Design Icons <br/>
+`<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">`
+
+* Yo use Flex Layout <br/>
+`npm install --save @angular/flex-layout`
+
+* Update AppModule <br/>
+
+``` 
+
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MatToolbarModule } from '@angular/material/toolbar'; 
+import { FlexLayoutModule } from '@angular/flex-layout';
+
+. . . 
+
+import 'hammerjs';
+
+@NgModule({
+  
+  . . . 
+  
+  imports: [ 
+    
+    . . .,
+    
+    BrowserAnimationsModule,
+    MatToolbarModule,
+    FlexLayoutModule
+    
+  ], 
+    
+    . . . 
+  
+  
+}) 
+
+```
+
+
+
 
