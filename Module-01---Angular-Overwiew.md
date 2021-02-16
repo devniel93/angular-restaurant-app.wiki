@@ -146,4 +146,4 @@ body {
 `<mat-list-item *ngFor="let dish of dishes">`
 
     * Attribute Directive: changes the appearance or behavior of a DOM element.
-        * NgStyle: <br/>
+        * NgStyle
