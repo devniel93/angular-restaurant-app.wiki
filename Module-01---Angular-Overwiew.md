@@ -16,8 +16,6 @@
 
     * In these days there is an increasing trend towards using a single language to implement the entire stack with JS. So for implementing the front end, would be using frameworks like Angular and the server side using NodeJS. For storage the data could be use MongoDB which stores data in JSON. The information exchange between the server and the client is done using JSON through API REST.
 
-      <img src="https://github.com/devniel93/angular-restaurant-app/blob/master/src/assets/wiki/fullstack-js-development.png" align="center" width="500" height="300">
-
       <img src="https://github.com/devniel93/angular-restaurant-app/blob/master/src/assets/wiki/fullstack-web-development.png" align="center" width="500" height="300">
 
 ### Introduction to Angular 
@@ -76,7 +74,7 @@ import 'hammerjs';
 ```
 
 * To add built-in Material Theme, edit styles.scss <br/>
-```javascript
+```scss
 @import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
 // some basic resets 
 body { 
@@ -90,21 +88,50 @@ body {
 }
 ```
 
-* Creating a new componente <br/>
-    * To create a component  <br/>
+* Creating a new Home componente <br/>
+1. To create a component  <br/>
 `ng g component home`  <br/>
     
-    * Adding a Material Toolbar in app.component.html
+2. Adding a Material Toolbar in app.component.html <br/>
 ```javascript
 <mat-toolbar color="primary"> <span>Ristorante Con Fusion</span> </mat-toolbar>
 ```
 
+3. To add the new component to the template file add selector into app.component.html <br/>
+```javascript
+<app-home></app-home>
+```
 
+4. Example of use mat-list in home.component.html
+```javascript
+<div class="container"
+     fxLayout="column"
+     fxLayoutGap="10px">
+  <mat-list fxFlex>
+    <mat-list-item *ngFor="let c of clothes">
+      <img matListAvatar src={{c.image}} alt={{c.name}}>
+      <h1 matLine> {{c.name}} </h1>
+      <p matLine>
+        <span> {{c.description}} </span>
+      </p>
+    </mat-list-item>
+  </mat-list>
+</div>
+```
 
-
-
-
-
+5. Example use mat-grid-list in home.component.html
+```javascript
+<div fxFlex>
+    <mat-grid-list cols="3" rowHeight="200px">
+      <mat-grid-tile *ngFor="let c of clothes">
+        <img height="200px" src={{c.image}} alt={{c.name}}>
+        <mat-grid-tile-footer>
+          <h1>{{ c.name | uppercase }}</h1>
+        </mat-grid-tile-footer>
+      </mat-grid-tile>
+    </mat-grid-list>
+  </div>
+```
 
 
 
