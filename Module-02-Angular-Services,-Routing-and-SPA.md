@@ -85,8 +85,14 @@ export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' }
 ];
 ```
+3. Update the app.component.html to include the routing page 
+```javascript
+<app-header></app-header>
+<router-outlet></router-outlet>
+<app-footer></app-footer>
+```
 
-3. To use the Router Module, update app.module.ts 
+4. To use the Router Module, update app.module.ts 
 ```javascript
 import { AppRoutingModule } from './app-routing/app-routing.module';
 ...
@@ -99,7 +105,7 @@ import { AppRoutingModule } from './app-routing/app-routing.module';
   . . .
 ```
 
-4. Update the toolbar in the header component
+5. Update the toolbar in the header component
 ```javascript
 <mat-toolbar color="primary">
   <span><img src="/assets/images/logo.png" height=30 width=41></span>
@@ -111,3 +117,21 @@ import { AppRoutingModule } from './app-routing/app-routing.module';
 ***
 
 ### Single Page Applications (SPA)
+* In a traditional web site the browser make a request for all the resources of the page.
+<img src="https://github.com/devniel93/angular-restaurant-app/blob/master/src/assets/wiki/TraditionalWebSites.png" align="center"  width="550" height="350">
+
+* Web application or web site that fits	in a single page
+    * No need to reload the entire page
+    * Most resources are retrieved with	a single page load
+    * Redraw parts of the page when needed without requiring a full server roundtrip
+
+<img src="https://github.com/devniel93/angular-restaurant-app/blob/master/src/assets/wiki/SinglePageApplications.png" align="center"  width="550" height="350">
+
+* Challengues in SPA
+    * Speeding up the initial page load
+    * Search engine optimization
+    * Maintaining history
+
+
+
+
