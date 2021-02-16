@@ -10,11 +10,14 @@
 
 * Binding targets are properties that are declared on the left side of the binding declaration
 * Target properties must be explicitly marked as Input or Output properties using decorators <br/>
-`@Input() dish:	Dish;` <br/>
-`@Output() deleteDish = new EventEmitter<Dish>();`
+```javascript
+@Input() dish:	Dish;
+@Output() deleteDish = new EventEmitter<Dish>();
+```
 
 <img src="https://github.com/devniel93/angular-restaurant-app/blob/master/src/assets/wiki/DataBindingSummary.png" align="center"  width="550" height="350">
 
+***
 
 ### Angular Service Basics
 * Fetching data	from server, user input validation and logging should be delegated to a service
@@ -34,7 +37,9 @@ providers: [
 ...
 ```
 
-## Dependency Injection
+***
+
+### Dependency Injection
 * Software design pattern that implements inversion of control for resolving dependencies
     * Dependency: An object that can be	used (a	service)
         * There is three ways for a component to get hold of its dependencies:
@@ -44,14 +49,16 @@ providers: [
 
     * Injection: Passing of a dependency to a dependent	object so that it can use it. The client does not need to build	the object.
 
-* To use a service, inject the service into constructor of the component
+* To use a service, inject the service into constructor of the component <br/>
+```javascript
 constructor(private dishService: DishService) { }
 
   ngOnInit(): void {
     this.dishes= this.dishService.getDishes();
   }
+```
 
-
+***
 
 ### Angular Routing
 
