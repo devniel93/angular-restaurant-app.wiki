@@ -133,5 +133,17 @@ body {
   </div>
 ```
 
+### Directives
+* Directives give instructions to Angular on how to render the templates to the DOM.
+* A directive can be defined in Angular as a class with the @Directive decorator.
+* There is three kinds of directives in Angular: 
+    * Components: directives with a template like components.
+    * Structural Directive: alter the layout by adding, removing and replacing elements in DOM.
+        * NgIf: <br/>
+`<div *ngIf=“selectedDish”> . . . </div>`
 
+        * NgFor: <br/>
+`<mat-list-item *ngFor="let dish of dishes">`
 
+    * Attribute Directive: changes the appearance or behavior of a DOM element.
+        * NgStyle: <br/>
