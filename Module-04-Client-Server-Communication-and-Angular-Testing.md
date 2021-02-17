@@ -1,4 +1,4 @@
-## Module 04 - Angular and Client-Server Communication
+## Module 04 - Client Server Communication and Angular Testing
 
 ### Client-Server Communication
 
