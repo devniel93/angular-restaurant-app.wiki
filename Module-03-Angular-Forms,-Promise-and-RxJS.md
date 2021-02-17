@@ -32,15 +32,18 @@
 * Handling errors
 ```javascript
   <mat-form-field>
-        <input matInput placeholder="Username" type="text" [(ngModel)]="user.username" name="username"  #username="ngModel" required>
+        <input matInput placeholder="Username" type="text" 
+          [(ngModel)]="user.username" name="username"  #username="ngModel" required>
         <mat-error *ngIf="username.errors?.required">Username is required</mat-error>
   </mat-form-field>
   <mat-form-field>
-        <input matInput placeholder="Password" type="password" [(ngModel)]="user.password" name="password" #password="ngModel" required>
+        <input matInput placeholder="Password" type="password" 
+          [(ngModel)]="user.password" name="password" #password="ngModel" required>
         <mat-error *ngIf="password.errors?.required">Password is required</mat-error>
   </mat-form-field>
   . . .
-  <button type="submit" mat-button class="background-primary text-floral-white" [disabled]="loginForm.form.invalid">Login</button>
+  <button type="submit" mat-button class="background-primary text-floral-white" 
+     [disabled]="loginForm.form.invalid">Login</button>
 ```
 
 ***
@@ -88,8 +91,36 @@ this.feedbackForm = this.fb.group({
 
 ***
 
-### Angular and Promise 
+### Angular and Promises
+* Promise is a mechanism that supports asynchronous computation
+* Represents a value that may be available now,	or in the future, or never
+* Solves the callback hell (heavily nested callback code) problem
 
+<img src="https://github.com/devniel93/angular-restaurant-app/blob/master/src/assets/wiki/promise-example.png" align="center" width="600" height="400">
 
+***
 
 ### Angular and RxJS
+
+* Based in the Observer Pattern
+    * Managed by Streams, can be Lazy or Cold until some observer does a .subscribe()
+    * Observable (subject) tracks observers
+    * Observable notifies observers of state changes 
+<img src="https://github.com/devniel93/angular-restaurant-app/blob/master/src/assets/wiki/observer-patern.png" align="center" width="300" height="150">
+
+* Reactive Programming
+    * Propagation of change through the application
+    * Built around Streams
+
+* RxJS
+    * Library for composing asynchronous and event-based programs by using observable sequences
+    * One core type: the Observable
+    * Satellite types: Observer, Schedulers, Subjects
+    * Operators inspired by Array#extras (map, filter, reduce, every, etc)
+    * Allow handling asynchronous events as collections
+
+<img src="https://github.com/devniel93/angular-restaurant-app/blob/master/src/assets/wiki/angular-and-rxjs.png" align="center" width="600" height="400">
+
+
+    
+
