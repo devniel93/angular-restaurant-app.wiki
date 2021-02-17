@@ -78,7 +78,50 @@
         <img src="https://github.com/devniel93/angular-restaurant-app/blob/master/src/assets/wiki/REST-concepts.png" align="center" width="500" height="300">
 
 ### Testing Angular Applications  
+* Angular was built from the ground-up to facilitate testing
+    * Modular implementation with components, services and providers
+    * Dependency injection
+* Test-Driven Development
+    * Write an automated test case defining the desired	functionality
+    * Write application code to pass the test
+    * Refactor the code to meet	coding standards
+* Unit Testing
+    * Testing individual units of code to verifying if the component logic is implemented correctly
+    * Isolating	the unit under test from other dependencies is important
+        * Dependency injection enables	to inject mock dependencies
+        * Clear	separation in Angular between the DOM and logic
+* Jasmine Framework Testing
+    * Behavior driven development framework for JavaScript
+        * Use “describe” function to group our tests
+        * Use “it” function to define individual tests
+* Karma
+    * JavaScript based command	line tool (NodeJS application)
+        * Spawns a web server to load the application’s source code
+        * Executes tests in the browser
+* Set up Project for Running a Single Test
+    * To run a single test on a specific component, update the test.ts file in the project root
+    ```javascript
+    const context = require.context('./', true, /menu\.component\.spec\.ts$/);
+    ```
+    * Start up the test using the Angular CLI. Karma will open  a browser and run the tests and show number of errors on the console <br/>
+    `ng test`
+    * Update the unit tests. (In this example is menu.component.spec.ts)
+    ```javascript
+    it('dishes items should be 4', () => {
+       expect(component.dishes.length).toBe(4);
+       expect(component.dishes[1].name).toBe('Zucchipakoda');
+       expect(component.dishes[3].featured).toBeFalsy();
+    });
+    ```
 
-### Building and Deployment 
+* End-to-End Testing
+    * Covers large group of module interactions
+    * Use of Protractor
+        * Node program that enables running of end-to-end tests
+        * Running tests in a browser and interacting with it like a real user
+        * Uses WebDriver to control browsers to carry out the tests with Selenium browser automation framework        
+        * Uses Jasmine for expressing the test syntax
+        <img src="https://github.com/devniel93/angular-restaurant-app/blob/master/src/assets/wiki/testing-strategies.png" align="center" width="600" height="400">
 
 
+   
